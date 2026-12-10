@@ -1,0 +1,692 @@
+meta:
+  engine: 4.1.0
+
+# ==============================================
+# UNITS
+# ==============================================
+
+units:
+  # Keycap dimensions
+  kx: 18
+  ky: 18
+
+  # PCB dimensions per key
+  px: U + 6
+  py: U + 6
+
+  # --------------------------------------------
+  # CONTROLLER AREA
+  # --------------------------------------------
+
+  controller_x: U
+  controller_width: 28
+  controller_height: 3U + py
+  controller_area_y: 1.5U
+
+  # --------------------------------------------
+  # NICE!NANO POSITION
+  # --------------------------------------------
+
+  mcu_top_offset: 17.5
+  mcu_usb_overhang: 0.5
+  mcu_y: 3U + py / 2 - mcu_top_offset + mcu_usb_overhang
+
+  # --------------------------------------------
+  # BATTERY CONNECTOR
+  # --------------------------------------------
+
+  battery_x: 1.2U  # Rear-mounted JST connector; position unchanged
+  battery_y: 0.25U
+
+  # --------------------------------------------
+  # POWER AND RESET SWITCHES
+  # --------------------------------------------
+
+  switch_x: U + 11.5
+  power_y: 1.5U
+  reset_y: 0.75U
+
+  # --------------------------------------------
+  # THUMB CLUSTER REINFORCEMENT
+  # --------------------------------------------
+
+  thumb_bridge_width: 3U
+  thumb_bridge_height: 2U
+
+# ==============================================
+# POINTS
+# ==============================================
+
+points:
+  zones:
+
+    # ==========================================
+    # LEFT HAND
+    # ==========================================
+
+    matrix:
+      anchor.shift: [50, -100]
+      key.tags: [left]
+
+      columns:
+        outer:
+          key.column_net: C0
+
+        pinky:
+          key.column_net: C1
+
+        ring:
+          key.stagger: 1.25U
+          key.column_net: C2
+
+        middle:
+          key.stagger: 0.25U
+          key.column_net: C3
+
+        index:
+          key.stagger: -0.5U
+          key.column_net: C4
+
+        inner:
+          key.column_net: C5
+
+      rows:
+        bottom:
+          padding: U
+          row_net: R0
+
+        home:
+          padding: U
+          row_net: R1
+
+        top:
+          padding: U
+          row_net: R2
+
+        number:
+          padding: U
+          row_net: R3
+
+    # ------------------------------------------
+    # LEFT THUMB CLUSTER
+    # ------------------------------------------
+
+    thumb:
+      anchor:
+        ref: matrix_index_bottom
+        shift: [0, -1.25U]
+        rotate: -10
+
+      key.tags: [left]
+      key.row_net: R4
+
+      columns:
+        inner:
+          key.column_net: C2
+
+        tucky:
+          key.column_net: C3
+          key.splay: -10
+          key.origin: [-0.5U, -0.5U]
+
+        reachy:
+          key.column_net: C4
+          key.spread: U
+          key.splay: -15
+          key.origin: [-0.5U, -0.5U]
+
+        outer:
+          key.column_net: C5
+          key.spread: U
+          key.splay: -15
+          key.origin: [-0.5U, -0.5U]
+
+      rows:
+        thumb:
+
+    # ==========================================
+    # RIGHT HAND
+    # ==========================================
+
+    right_matrix:
+      anchor.shift: [280, -81.0]
+      key.tags: [right]
+
+      columns:
+        inner:
+          key.column_net: C0
+
+        index:
+          key.column_net: C1
+
+        middle:
+          key.stagger: 0.5U
+          key.column_net: C2
+
+        ring:
+          key.stagger: -0.25U
+          key.column_net: C3
+
+        pinky:
+          key.stagger: -1.25U
+          key.column_net: C4
+
+        outer:
+          key.column_net: C5
+
+        extra:
+          key.column_net: C6
+
+      rows:
+        bottom:
+          padding: U
+          row_net: R0
+
+        home:
+          padding: U
+          row_net: R1
+
+        top:
+          padding: U
+          row_net: R2
+
+        number:
+          padding: U
+          row_net: R3
+
+    # ------------------------------------------
+    # RIGHT THUMB CLUSTER
+    # ------------------------------------------
+
+    right_thumb:
+      anchor:
+        ref: right_matrix_index_bottom
+        shift: [0, -1.25U]
+        rotate: 10
+
+      key.tags: [right]
+      key.row_net: R4
+      key.spread: -U
+
+      columns:
+        inner:
+          key.column_net: C3
+
+        tucky:
+          key.column_net: C2
+          key.splay: 10
+          key.origin: [0.5U, -0.5U]
+
+        reachy:
+          key.column_net: C1
+          key.splay: 15
+          key.origin: [0.5U, -0.5U]
+
+        outer:
+          key.column_net: C0
+          key.splay: 15
+          key.origin: [0.5U, -0.5U]
+
+      rows:
+        thumb:
+
+# ==============================================
+# OUTLINES
+# ==============================================
+
+outlines:
+
+  # --------------------------------------------
+  # KEYCAP PREVIEW
+  # --------------------------------------------
+
+  keycaps:
+    - what: rectangle
+      where: true
+      size: [kx, ky]
+      corner: 1
+
+  # ============================================
+  # LEFT PCB
+  # ============================================
+
+  left_pcb:
+
+    # Main matrix and thumb keys
+    - what: rectangle
+      where: left
+      size: [px, py]
+
+    # Connect pinky and ring columns
+    - what: rectangle
+      where:
+        ref: matrix_pinky_home
+        shift: [0.5U, 0.5U]
+      size: [U, 2U]
+      operation: add
+
+    # Extended controller area
+    - what: rectangle
+      where:
+        ref: matrix_inner_bottom
+        shift: [controller_x, controller_area_y]
+      size: [controller_width, controller_height]
+      operation: add
+
+    # Fill the gap between matrix and thumb cluster
+    - what: rectangle
+      where:
+        ref: matrix_index_bottom
+        shift: [U, -0.75U]
+      size: [thumb_bridge_width, thumb_bridge_height]
+      operation: add
+
+    # Fill the gap towards the outer thumb keys
+    - what: polygon
+      operation: add
+      points:
+
+        - ref: matrix_inner_bottom
+          shift: [0, 0.5U]
+
+        - ref: matrix_inner_bottom
+          shift: [controller_x + controller_width / 2, 0.5U]
+
+        - ref: thumb_outer_thumb
+          shift: [0.5U, 0.5U]
+
+        - ref: thumb_reachy_thumb
+          shift: [0, 0.5U]
+
+        - ref: thumb_inner_thumb
+          shift: [-0.5U, 0.5U]
+
+  # ============================================
+  # RIGHT PCB
+  # ============================================
+
+  right_pcb:
+
+    # Main matrix and thumb keys
+    - what: rectangle
+      where: right
+      size: [px, py]
+
+    # Connect pinky and ring columns
+    - what: rectangle
+      where:
+        ref: right_matrix_pinky_home
+        shift: [-0.5U, 0.5U]
+      size: [U, 2U]
+      operation: add
+
+    # Extended controller area
+    - what: rectangle
+      where:
+        ref: right_matrix_inner_bottom
+        shift: [-controller_x, controller_area_y]
+      size: [controller_width, controller_height]
+      operation: add
+
+    # Fill the gap between matrix and thumb cluster
+    - what: rectangle
+      where:
+        ref: right_matrix_index_bottom
+        shift: [-U, -0.75U]
+      size: [thumb_bridge_width, thumb_bridge_height]
+      operation: add
+
+    # Fill the gap towards the outer thumb keys
+    - what: polygon
+      operation: add
+      points:
+
+        - ref: right_matrix_inner_bottom
+          shift: [0, 0.5U]
+
+        - ref: right_matrix_inner_bottom
+          shift: [-controller_x - controller_width / 2, 0.5U]
+
+        - ref: right_thumb_outer_thumb
+          shift: [-0.5U, 0.5U]
+
+        - ref: right_thumb_reachy_thumb
+          shift: [0, 0.5U]
+
+        - ref: right_thumb_inner_thumb
+          shift: [0.5U, 0.5U]
+
+  # ============================================
+  # SWITCH CUTOUTS
+  # ============================================
+
+  left_cutouts:
+    - what: rectangle
+      where: left
+      size: [14, 14]
+
+  right_cutouts:
+    - what: rectangle
+      where: right
+      size: [14, 14]
+
+  # ============================================
+  # SWITCH PLATES
+  # ============================================
+
+  left_plate:
+    - what: outline
+      name: left_pcb
+
+    - what: outline
+      name: left_cutouts
+      operation: subtract
+
+  right_plate:
+    - what: outline
+      name: right_pcb
+
+    - what: outline
+      name: right_cutouts
+      operation: subtract
+
+  # ============================================
+  # COMPLETE PREVIEW
+  # ============================================
+
+  preview:
+    - what: outline
+      name: left_pcb
+
+    - what: outline
+      name: right_pcb
+      operation: add
+
+    - what: outline
+      name: keycaps
+      operation: stack
+
+# ==============================================
+# PCB DEFINITIONS
+# ==============================================
+
+pcbs:
+
+  # ============================================
+  # LEFT PCB
+  # ============================================
+
+  keyboard_left:
+    template: kicad8
+
+    outlines:
+      main.outline: left_pcb
+
+    footprints:
+
+      # ----------------------------------------
+      # MX HOTSWAP SWITCHES
+      # ----------------------------------------
+
+      switches:
+        what: ceoloide/switch_mx
+        where: left
+
+        params:
+          side: B
+          hotswap: true
+          solder: false
+          reversible: false
+          include_keycap: true
+
+          from: "{{column_net}}"
+          to: "{{name}}"
+
+      # ----------------------------------------
+      # MATRIX DIODES
+      # ----------------------------------------
+
+      diodes:
+        what: ceoloide/diode_tht_sod123
+        where: left
+
+        params:
+          side: F
+          reversible: false
+          include_tht: false
+
+          from: "{{name}}"
+          to: "{{row_net}}"
+
+        adjust:
+          shift: [9.0, -9.0]
+          rotate: 90
+
+      # ----------------------------------------
+      # NICE!NANO V2
+      # ----------------------------------------
+
+      nice_nano:
+        what: ceoloide/mcu_nice_nano
+
+        where:
+          ref: matrix_inner_bottom
+          shift: [controller_x, mcu_y]
+
+        params:
+          side: F
+          reversible: false
+          reverse_mount: false
+          show_silk_labels: true
+
+          # Columns: opposite header, outer to inner
+          P21: C0
+          P20: C1
+          P19: C2
+          P18: C3
+          P15: C4
+          P14: C5
+
+          # Rows: matrix-facing header, top to bottom
+          P2: R3
+          P3: R2
+          P4: R1
+          P5: R0
+          P9: R4
+
+      # ----------------------------------------
+      # BATTERY CONNECTOR
+      # ----------------------------------------
+
+      battery:
+        what: ceoloide/battery_connector_jst_ph_2
+
+        where:
+          ref: matrix_inner_bottom
+          shift: [battery_x, battery_y]
+          rotate: 0
+
+        params:
+          side: B
+          reversible: false
+
+          BAT_P: BAT_P
+          BAT_N: GND
+
+      # ----------------------------------------
+      # POWER SWITCH
+      # ----------------------------------------
+
+      power_switch:
+        what: ceoloide/power_switch_smd_side
+
+        where:
+          ref: matrix_inner_bottom
+          shift: [switch_x, power_y]
+          rotate: 0
+
+        params:
+          side: F
+          reversible: false
+
+          from: BAT_P
+          to: RAW
+
+      # ----------------------------------------
+      # RESET SWITCH
+      # ----------------------------------------
+
+      reset_switch:
+        what: ceoloide/reset_switch_smd_side
+
+        where:
+          ref: matrix_inner_bottom
+          shift: [switch_x, reset_y]
+          rotate: 90
+
+        params:
+          side: F
+          reversible: false
+
+          from: GND
+          to: RST
+
+  # ============================================
+  # RIGHT PCB
+  # ============================================
+
+  keyboard_right:
+    template: kicad8
+
+    outlines:
+      main.outline: right_pcb
+
+    footprints:
+
+      # ----------------------------------------
+      # MX HOTSWAP SWITCHES
+      # ----------------------------------------
+
+      switches:
+        what: ceoloide/switch_mx
+        where: right
+
+        params:
+          side: B
+          hotswap: true
+          solder: false
+          reversible: false
+          include_keycap: true
+
+          from: "{{column_net}}"
+          to: "{{name}}"
+
+      # ----------------------------------------
+      # MATRIX DIODES
+      # ----------------------------------------
+
+      diodes:
+        what: ceoloide/diode_tht_sod123
+        where: right
+
+        params:
+          side: F
+          reversible: false
+          include_tht: false
+
+          from: "{{name}}"
+          to: "{{row_net}}"
+
+        adjust:
+          shift: [0.5U, 0]
+          rotate: 90
+
+      # ----------------------------------------
+      # NICE!NANO V2
+      # ----------------------------------------
+
+      nice_nano:
+        what: ceoloide/mcu_nice_nano
+
+        where:
+          ref: right_matrix_inner_bottom
+          shift: [-controller_x, mcu_y]
+
+        params:
+          side: F
+          reversible: false
+          reverse_mount: false
+          show_silk_labels: true
+
+          # Columns: opposite header, outer to inner
+          P2: C6
+          P3: C5
+          P4: C4
+          P5: C3
+          P6: C2
+          P7: C1
+          P8: C0
+
+          # Rows: matrix-facing header, top to bottom
+          P21: R3
+          P20: R2
+          P19: R1
+          P18: R0
+          P10: R4
+
+      # ----------------------------------------
+      # BATTERY CONNECTOR
+      # ----------------------------------------
+
+      battery:
+        what: ceoloide/battery_connector_jst_ph_2
+
+        where:
+          ref: right_matrix_inner_bottom
+          shift: [-battery_x, battery_y]
+          rotate: 0
+
+        params:
+          side: B
+          reversible: false
+
+          BAT_P: BAT_P
+          BAT_N: GND
+
+      # ----------------------------------------
+      # POWER SWITCH
+      # ----------------------------------------
+
+      power_switch:
+        what: ceoloide/power_switch_smd_side
+
+        where:
+          ref: right_matrix_inner_bottom
+          shift: [-switch_x, power_y]
+          rotate: 180
+
+        params:
+          side: F
+          reversible: false
+
+          from: BAT_P
+          to: RAW
+
+      # ----------------------------------------
+      # RESET SWITCH
+      # ----------------------------------------
+
+      reset_switch:
+        what: ceoloide/reset_switch_smd_side
+
+        where:
+          ref: right_matrix_inner_bottom
+          shift: [-switch_x, reset_y]
+          rotate: -90
+
+        params:
+          side: F
+          reversible: false
+
+          from: GND
+          to: RST
